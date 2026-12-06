@@ -1,8 +1,9 @@
 "use client";
 
+import { ReactNode, useRef } from "react";
+import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ReactNode, useRef, useLayoutEffect } from "react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,8 +16,8 @@ interface Props {
 export function SlideIn({ children, duration = 0.6, delay = 0 }: Props) {
   const ref = useRef<HTMLDivElement>(null);
 
-  useLayoutEffect(() => {
-    const ctx = gsap.context(() => {
+  useGSAP(
+    () => {
       gsap.fromTo(
         ref.current,
         {
@@ -40,10 +41,12 @@ export function SlideIn({ children, duration = 0.6, delay = 0 }: Props) {
       requestAnimationFrame(() => {
         ScrollTrigger.refresh();
       });
-    }, ref);
-
-    return () => ctx.revert();
-  }, [delay, duration]);
+    },
+    {
+      scope: ref,
+      dependencies: [duration, delay],
+    }
+  );
 
   return <div ref={ref}>{children}</div>;
 }
