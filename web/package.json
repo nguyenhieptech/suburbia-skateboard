@@ -31,9 +31,8 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
-    "@trivago/prettier-plugin-sort-imports": "^6.0.2",
     "@types/matter-js": "^0.20.2",
-    "@types/node": "^24",
+    "@types/node": "^26",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "^0.185.1",
